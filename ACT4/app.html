@@ -1,0 +1,63 @@
+<div class="container">
+  <header class="header">
+    <h1 class="main-title">Data Management System</h1>
+    <p class="subtitle">Employee and Product Information</p>
+  </header>
+
+  <!-- Basic Employees Table (No Design) -->
+  <section class="basic-table-section">
+    <h2 class="basic-title">EMPLOYEES LIST</h2>
+    <table class="basic-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (employee of employees; track employee.id) {
+          <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.firstName }}</td>
+            <td>{{ employee.lastName }}</td>
+            <td>{{ employee.email }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Designed Products Table -->
+  <section class="table-section">
+    <h2 class="section-title">
+      <span class="title-accent"></span>
+      PRODUCT LIST
+    </h2>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Description</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td class="id-cell">{{ product.id }}</td>
+              <td class="product-name">{{ product.name }}</td>
+              <td class="description-cell">{{ product.description }}</td>
+              <td class="price-cell">₱{{ product.price | number:'1.2-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<router-outlet />
